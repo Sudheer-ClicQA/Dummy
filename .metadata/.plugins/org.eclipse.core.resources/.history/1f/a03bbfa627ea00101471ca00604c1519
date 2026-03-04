@@ -1,0 +1,38 @@
+package com.reliance.Travel;
+
+import org.testng.ITestContext;
+import org.testng.annotations.Test;
+
+import com.reqres.GenricLibrary.BaseClass;
+import com.reqres.Utilities.APIExecutor;
+
+public class Asia extends BaseClass {
+	APIExecutor api = new APIExecutor();
+
+	/**
+	 * Test Case: Premium Calculation for Travel (Trace ID: 2820) Method: POST |
+	 * Format: XML
+	 */
+	@Test(enabled = true, priority = 8)
+	public void Asia_2820_PremiumCalculation(ITestContext context) throws Throwable {
+		api.executeTravelAPI(extent, context, "Travel Asia_2820", "premium", environment, "travel_premiumcalc_endpoint",
+				Asia_2820_PremiumCalculationPayLoadfile);
+	}
+
+	
+	@Test(enabled = true, priority = 9)
+	public void Asia_2820_ProposalCreation(ITestContext context) throws Throwable {
+		api.executeTravelAPI(extent, context, "Travel Asia_2820", "proposal", environment, "travel_proposal_endpoint",
+				Asia_2820_ProposalCreationPayLoadfile);
+	}
+
+	/**
+	 * Test Case: GetCoverDetails for Travel (Trace ID: 2820) Method: POST | Format:
+	 * XML
+	 */
+	@Test(enabled = true, priority = 24)
+	public void Asia_2820_CoverageDetails(ITestContext context) throws Throwable {
+		api.executeTravelAPI(extent, context, "Travel Asia_2820", "coveragedetails", environment,
+				"travel_CoverageDetails_endpoint", Asia_2820_CoverageDetailsPayLoadfile);
+	}
+}

@@ -1,0 +1,40 @@
+package com.reliance.Travel;
+
+import org.testng.ITestContext;
+import org.testng.annotations.Test;
+
+import com.reqres.GenricLibrary.BaseClass;
+import com.reqres.Utilities.APIExecutor;
+
+public class Family extends BaseClass {
+
+	APIExecutor api = new APIExecutor();
+
+	/**
+	 * Test Case: Premium Calculation for Travel (Trace ID: 2318) Method: POST |
+	 * Format: XML
+	 */
+	@Test(enabled = true, priority = 0)
+	public void Family_2818_PremiumCalculation(ITestContext context) throws Throwable {
+		api.executeTravelAPI(extent, context, "Travel Family_2818", "premium", environment,
+				"travel_premiumcalc_endpoint", Family_2318_PremiumCalculationPayLoadfile);
+	}
+
+	
+	@Test(enabled = true, priority = 1)
+	public void Family_2818_ProposalCreation(ITestContext context) throws Throwable {
+		api.executeTravelAPI(extent, context, "Travel Family_2818", "proposal", environment, "travel_proposal_endpoint",
+				Family_2318_ProposalCreationPayLoadfile);
+	}
+
+	/**
+	 * Test Case: GetCoverDetails for Travel (Trace ID: 2818) Method: POST | Format:
+	 * XML
+	 */
+	@Test(enabled = true, priority = 20)
+	public void Family_2818_CoverageDetails(ITestContext context) throws Throwable {
+		api.executeTravelAPI(extent, context, "Travel Family_2818", "coveragedetails", environment,
+				"travel_CoverageDetails_endpoint", Family_2818_CoverageDetailsPayLoadfile);
+	}
+
+}
